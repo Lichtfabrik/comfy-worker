@@ -1,0 +1,11 @@
+runpod_worker_comfy:
+  base_path: /runpod-volume
+  checkpoints: models/checkpoints/
+  clip: models/clip/
+  text_encoders: models/text_encoders/
+  diffusion_models: models/diffusion_models/
+  unet: models/unet/
+  vae: models/vae/
+  loras: models/loras/
+  clip_vision: models/clip_vision/
+  upscale_models: models/upscale_models/

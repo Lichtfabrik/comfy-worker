@@ -26,5 +26,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/lichtfabrik/comfy-worker:1.0.0
+            ghcr.io/lichtfabrik/comfy-worker:1.1.0
             ghcr.io/lichtfabrik/comfy-worker:sha-${{ github.sha }}
