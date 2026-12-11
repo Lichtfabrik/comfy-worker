@@ -17,6 +17,7 @@ COMFY = "http://" + os.environ.get("COMFY_HOST", "127.0.0.1:8188")
 
 
 def cleanup():
+    removed, failed = 0, 0
     for folder in FOLDERS:
         for path in glob.glob(os.path.join(folder, "*")):
             try:
@@ -24,8 +25,11 @@ def cleanup():
                     shutil.rmtree(path)
                 else:
                     os.remove(path)
+                removed += 1
             except OSError:
-                pass
+                failed += 1
+    left = sum(len(glob.glob(os.path.join(f, "*"))) for f in FOLDERS)
+    print(f"comfy-worker - cleanup: removed {removed}, failed {failed}, left {left}", flush=True)
     try:  # drop file names and prompts from ComfyUI's in-memory history
         req = urllib.request.Request(COMFY + "/history", data=b'{"clear": true}', method="POST",
                                      headers={"Content-Type": "application/json"})
@@ -43,5 +47,5 @@ def handler(job):
 
 if __name__ == "__main__":
     cleanup()
-    print("comfy-worker - Starting handler (cleanup after every job)...")
+    print("comfy-worker - Starting handler (cleanup after every job)...", flush=True)
     runpod.serverless.start({"handler": handler})
